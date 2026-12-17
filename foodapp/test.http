@@ -1,0 +1,89 @@
+
+# ==================================================
+#              FOOD ORDER API PROJECT
+#                    BY DHYAN
+# ==================================================
+
+# 1. USER REGISTRATION
+###
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+    "username": "Dhyanbal",
+    "email": "dhyan@gmail.com",
+    "password": "dhyan@12345"
+}
+
+
+# 2. USER LOGIN
+###
+POST http://127.0.0.1:8000/api/login/
+Content-Type: application/json
+
+{
+    "username": "Dhyanbal",
+    "password": "dhyan@12345"
+}
+
+
+# 3. CREATE - PLACE A FOOD ORDER
+###
+POST http://127.0.0.1:8000/api/orders/
+Content-Type: application/json
+Authorization: Token 9a78a1fbc4a999e792aa01b7dfda510f25436d70
+
+{
+    "customer_name": "Dhyanbal",
+    "food_name": "masala dosa",
+    "category": "breakfast",
+    "quantity": 3,
+    "price": 150.00,
+    "order_date": "2026-12-18",
+    "delivery_address": "Kozhikode"
+}
+
+
+# 4. READ - VIEW ALL FOOD ORDERS
+###
+GET http://127.0.0.1:8000/api/orders/
+Authorization: Token 9a78a1fbc4a999e792aa01b7dfda510f25436d70
+
+
+# 5. READ - VIEW SINGLE FOOD ORDER
+###
+GET http://127.0.0.1:8000/api/orders/3/
+Authorization: Token 9a78a1fbc4a999e792aa01b7dfda510f25436d70
+
+# 6. UPDATE - MODIFY FOOD ORDER
+###
+PUT http://127.0.0.1:8000/api/orders/3/
+Content-Type: application/json
+Authorization: Token fd7a96d38700d9019f93ebb29a56d97b5bc9b928
+
+{
+    "customer_name": "Dhyan",
+    "food_name": "Chicken Biriyani",
+    "category": "main course",
+    "quantity": 3,
+    "price": 350.00,
+    "order_date": "2026-12-20",
+    "delivery_address": "Kochi"
+}
+
+
+# 7. PATCH - PARTIAL UPDATE
+###
+PATCH http://127.0.0.1:8000/api/orders/3/
+Content-Type: application/json
+Authorization: Token fd7a96d38700d9019f93ebb29a56d97b5bc9b928
+
+{
+    "quantity": 4
+}
+
+
+# 8. DELETE - CANCEL FOOD ORDER
+###
+DELETE http://127.0.0.1:8000/api/orders/2/
+Authorization: Token be10fbd93b6694a7ef22e0d58f7d0e8485dd2e40
